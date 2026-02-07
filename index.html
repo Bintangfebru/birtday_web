@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Sayang ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: #1a0f0a;
+        }
+
+        /* Candle Page Styles */
+        .candle-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3d2817 0%, #2a1810 50%, #1a0f0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .candle-page.hidden {
+            display: none;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .cake-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cake {
+            position: relative;
+            width: 280px;
+        }
+
+        /* Cake base/plate */
+        .cake-plate {
+            width: 300px;
+            height: 15px;
+            background: linear-gradient(to bottom, #ffd700, #ffb700);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Main cake body - single elegant tier */
+        .cake-body {
+            width: 280px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #c71585 100%);
+            border-radius: 20px 20px 5px 5px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(255,20,147,0.5);
+            overflow: hidden;
+        }
+
+        /* Frosting top */
+        .frosting {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 35px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Vertical stripes decoration */
+        .cake-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 35px,
+                rgba(255,255,255,0.1) 35px,
+                rgba(255,255,255,0.1) 40px
+            );
+        }
+
+        /* Decorative ribbon */
+        .ribbon {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to right, #ffd700, #ffed4e, #ffd700);
+            transform: translateY(-50%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .ribbon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            border: 3px solid #ffd700;
+        }
+
+        .ribbon::after {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #ff1493;
+            z-index: 1;
+        }
+
+        /* Decorative dots */
+        .dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .dot:nth-child(1) { top: 25%; left: 15%; animation: sparkle 1.5s infinite; }
+        .dot:nth-child(2) { top: 25%; right: 15%; animation: sparkle 1.5s infinite 0.3s; }
+        .dot:nth-child(3) { top: 70%; left: 20%; animation: sparkle 1.5s infinite 0.6s; }
+        .dot:nth-child(4) { top: 70%; right: 20%; animation: sparkle 1.5s infinite 0.9s; }
+        .dot:nth-child(5) { top: 40%; left: 10%; animation: sparkle 1.5s infinite 0.2s; }
+        .dot:nth-child(6) { top: 40%; right: 10%; animation: sparkle 1.5s infinite 0.5s; }
+        .dot:nth-child(7) { top: 55%; left: 25%; animation: sparkle 1.5s infinite 0.8s; }
+        .dot:nth-child(8) { top: 55%; right: 25%; animation: sparkle 1.5s infinite 0.4s; }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Candles holder */
+        .candles-holder {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Individual candle */
+        .candle {
+            position: relative;
+            width: 14px;
+            height: 70px;
+            border-radius: 7px 7px 0 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 10px;
+            background: #2c2c2c;
+            border-radius: 2px;
+        }
+
+        .candle-1 { background: linear-gradient(to bottom, #ff6b9d, #ff1493); }
+        .candle-2 { background: linear-gradient(to bottom, #ffd93d, #ffb700); }
+        .candle-3 { background: linear-gradient(to bottom, #6bcf7f, #20bf6b); }
+        .candle-4 { background: linear-gradient(to bottom, #4facfe, #00f2fe); }
+        .candle-5 { background: linear-gradient(to bottom, #c471ed, #8e44ad); }
+
+        .flame {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 28px;
+            background: #ff6b00;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px #ff6b00, 0 0 30px #ff4500;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 13px;
+            background: #ffdd00;
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .candle-1 .flame { animation: flicker 0.3s infinite alternate; }
+        .candle-2 .flame { animation: flicker 0.35s infinite alternate; animation-delay: 0.1s; }
+        .candle-3 .flame { animation: flicker 0.32s infinite alternate; animation-delay: 0.2s; }
+        .candle-4 .flame { animation: flicker 0.28s infinite alternate; animation-delay: 0.15s; }
+        .candle-5 .flame { animation: flicker 0.33s infinite alternate; animation-delay: 0.25s; }
+
+        .flame.blown {
+            animation: blowOut 0.5s forwards !important;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+            100% { transform: translateX(-50%) scaleY(1.1) scaleX(0.95); }
+        }
+
+        @keyframes blowOut {
+            0% { opacity: 1; transform: translateX(-50%) scale(1); }
+            100% { opacity: 0; transform: translateX(-50%) scale(0.2) translateY(-20px); }
+        }
+
+        .instruction {
+            margin-top: 50px;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeIn 2s;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .mic-indicator {
+            margin-top: 20px;
+            width: 100px;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .mic-level {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #4ade80, #22c55e);
+            border-radius: 5px;
+            transition: width 0.1s;
+        }
+
+        /* Main Page Styles */
+        .main-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #3d2817 0%, #2a1810 50%, #1a0f0a 100%);
+        }
+
+        .main-page.active {
+            display: block;
+        }
+
+        .header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: slideDown 1.5s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .gallery {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gallery {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 80px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .photos-grid {
+            position: relative;
+            width: 100%;
+            min-height: 900px;
+            margin-bottom: 80px;
+            padding: 40px;
+        }
+
+        .photo-card {
+            position: absolute;
+            background: white;
+            padding: 12px;
+            padding-bottom: 45px;
+            border-radius: 3px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 250px;
+        }
+
+        /* Scattered positions for each card - more aesthetic arrangement */
+        .photo-card:nth-child(1) {
+            top: 40px;
+            left: 8%;
+            transform: rotate(-12deg);
+        }
+
+        .photo-card:nth-child(2) {
+            top: 100px;
+            left: 35%;
+            transform: rotate(6deg);
+        }
+
+        .photo-card:nth-child(3) {
+            top: 20px;
+            right: 10%;
+            transform: rotate(-5deg);
+        }
+
+        .photo-card:nth-child(4) {
+            top: 400px;
+            left: 5%;
+            transform: rotate(9deg);
+        }
+
+        .photo-card:nth-child(5) {
+            top: 440px;
+            left: 37%;
+            transform: rotate(-7deg);
+        }
+
+        .photo-card:nth-child(6) {
+            top: 370px;
+            right: 8%;
+            transform: rotate(5deg);
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.15);
+            z-index: 100;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder {
+            color: white;
+            font-size: 13px;
+            text-align: center;
+            padding: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 8px;
+            left: 12px;
+            right: 12px;
+            font-family: 'Caveat', 'Patrick Hand', cursive;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Tape effect */
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 60px;
+            height: 20px;
+            background: rgba(255,255,255,0.3);
+            border-left: 2px dashed rgba(255,255,255,0.5);
+            border-right: 2px dashed rgba(255,255,255,0.5);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .photos-grid {
+                min-height: 1400px;
+            }
+            
+            .photo-card {
+                width: 200px;
+            }
+
+            .photo-card:nth-child(1) {
+                top: 30px;
+                left: 5%;
+            }
+
+            .photo-card:nth-child(2) {
+                top: 280px;
+                right: 5%;
+            }
+
+            .photo-card:nth-child(3) {
+                top: 530px;
+                left: 8%;
+            }
+
+            .photo-card:nth-child(4) {
+                top: 780px;
+                right: 8%;
+            }
+
+            .photo-card:nth-child(5) {
+                top: 1030px;
+                left: 10%;
+            }
+
+            .photo-card:nth-child(6) {
+                top: 1280px;
+                right: 10%;
+            }
+        }
+
+        .message-section {
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: #ff69b4;
+            text-shadow: 
+                0 0 5px rgba(255,20,147,0.3),
+                0 0 10px rgba(255,20,147,0.2),
+                0 0 15px rgba(255,105,180,0.1);
+            letter-spacing: -1px;
+        }
+
+        .message-section p {
+            font-size: 1.5rem;
+            line-height: 2;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1.5s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            display: inline-block;
+            color: #ff69b4;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-control::before {
+            content: '♪';
+            font-size: 24px;
+            color: white;
+        }
+
+        .music-control.playing {
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            padding: 40px;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .photo-frame img,
+.photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 🔥 ini kuncinya */
+    display: block;
+}
+.photo-card {
+    padding-bottom: 28px;
+}
+
+
+
+.photo-caption {
+    position: static;
+    margin-top: 14px;
+    padding: 0 6px;
+    text-align: center;
+
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #333;
+    font-weight: 600;
+
+    max-width: 220px;   /* 🔥 bikin teks gak terlalu melebar */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Candle Page -->
+    <div class="candle-page" id="candlePage">
+        <div class="stars" id="stars"></div>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="cake-plate"></div>
+                <div class="cake-body">
+                    <div class="frosting"></div>
+                    <div class="ribbon"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                
+                <!-- 5 Candles on top -->
+                <div class="candles-holder">
+                    <div class="candle candle-1">
+                        <div class="flame flame-1"></div>
+                    </div>
+                    <div class="candle candle-2">
+                        <div class="flame flame-2"></div>
+                    </div>
+                    <div class="candle candle-3">
+                        <div class="flame flame-3"></div>
+                    </div>
+                    <div class="candle candle-4">
+                        <div class="flame flame-4"></div>
+                    </div>
+                    <div class="candle candle-5">
+                        <div class="flame flame-5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instruction" id="instruction">
+            🎂 Tiup lilinnya yaa bell, jangan lupa make a wish sebelum tiup lilinnya! 🎂
+        </div>
+        
+        <div class="mic-indicator">
+            <div class="mic-level" id="micLevel"></div>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div class="main-page" id="mainPage">
+        <div class="header">
+            <div>
+                <h1>🎉 Selamat Ulang Tahun! 🎉</h1>
+                <p style="font-size: 1.5rem; margin-top: 20px;">yang ke 20 Isabella Riska Anjani, ciee udah kepala dua aja hehe ❤️</p>
+            </div>
+            <div class="scroll-hint">
+                Scroll ke bawah ↓
+            </div>
+        </div>
+
+        <div class="gallery">
+            <h2>💝 All About You 💝</h2>
+            <div class="photos-grid">
+                <div class="photo-card">
+                        <div class="photo-frame">
+    <img src="image/foto1.jpg" alt="Kenangan 1" class="gallery">
+</div>
+                    
+                    <div class="photo-caption">lahir pada 9 februari 2006 dan membawa harapan dan senyum pertama yang menghangatkan dunia 💕</div>
+                </div>
+                <div class="photo-card">
+                    
+                        <div class="photo-frame">
+    <img src="image/foto2.png" alt="Kenangan 2" class="gallery">
+</div>
+                    
+                    <div class="photo-caption">Dulu kamu hanyalah tawa kecil yang belum mengenal luka. Dunia terasa sederhana pelukan adalah rumah, dan senyum adalah bahasa paling jujur. Setiap langkah pertama selalu diiringi tangan yang siap menopang, seolah hidup akan selalu seaman itu. ✨</div>
+                </div>
+                <div class="photo-card">
+                    
+                       <div class="photo-frame">
+    <img src="image/foto3.png" alt="Kenangan 1" class="gallery">
+</div>
+                  
+                    <div class="photo-caption">Waktu mulai mengajarkan arti jatuh dan bangkit. Kamu belajar bahwa tidak semua hal bisa diminta, dan tidak semua tangis bisa didengar. Perlahan, kamu tumbuh membawa mimpi yang mulai berani dan hati yang mulai belajar menahan. 🌸</div>
+                </div>
+                <div class="photo-card">
+                 
+                        <div class="photo-frame">
+    <img src="image/foto4.jpg" alt="Kenangan 1" class="gallery">
+</div>
+                 
+                    <div class="photo-caption">Di fase ini, kamu mulai mengenal rindu, kecewa, dan harapan yang sering tak sejalan. Kamu tertawa bersama banyak orang, tapi belajar menangis sendirian. Dunia tak lagi hitam putih, dan kamu mulai memahami bahwa kuat sering kali berarti diam. 🎈</div>
+                </div>
+                <div class="photo-card">
+                 
+                       <div class="photo-frame">
+    <img src="image/foto5.jpg" alt="Kenangan 1" class="gallery">
+</div>
+                 
+                    <div class="photo-caption">Kini kamu melangkah dengan cerita yang tak semua orang tahu. Kamu membawa luka, pelajaran, dan mimpi yang masih kamu genggam erat. Kamu tidak sempurna, tapi kamu bertahan dan itu sudah lebih dari cukup. Kamu adalah hasil dari perjalanan panjang yang penuh makna. 💫</div>
+                </div>
+                <div class="photo-card">
+                
+                        <div class="photo-frame">
+    <img src="image/foto6.jpg" alt="Kenangan 1" class="gallery">
+</div>
+                   
+                    <div class="photo-caption">Kamu telah sampai sejauh ini.
+Dengan segala luka, tawa, dan harapan.
+Tetaplah menjadi kamu
+karena kamu adalah rumah bagi dirimu sendiri ❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-section">
+            <h2>for u isabella my first love <span class="heart">❤️</span></h2>
+            <p>
+                Di hari spesial ini, aku ingin kamu tahu betapa berartinya kamu dalam hidupku.
+            </p>
+            <p>
+                gua tau mungkin lu ilfill sama gua, gua minta maaf tapi gua ga akan berenti berjuang untuk lu bell,
+                gua harap suatu hari nanti bella bisa cintain gua seperti gua mencintai lu bell
+            </p>
+            <p>
+                Semoga tahun ini membawa lebih banyak kebahagiaan, kesuksesan Aamin.
+            </p>
+            <p style="font-size: 2rem; margin-top: 60px;">
+                Selamat Ulang Tahun, bellaaa <span class="heart">💖</span>
+            </p>
+            <p style="font-size: 1.3rem; margin-top: 20px;">
+                I Love You More Than anything <span class="heart">💕</span>
+            </p>
+        </div>
+
+        <div class="footer">
+            Made with <span class="heart">❤️</span> just for you
+        </div>
+    </div>
+
+    <div class="music-control" id="musicControl"></div>
+
+    <audio id="bgMusic" loop>
+    <source src="music/star.mp3" type="audio/mpeg">
+</audio>
+
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Microphone and blow detection
+        let audioContext;
+        let microphone;
+        let analyser;
+        let isBlown = false;
+
+        async function startMicrophone() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+                microphone.connect(analyser);
+                analyser.fftSize = 256;
+                
+                detectBlow();
+            } catch (err) {
+                console.error('Microphone access denied:', err);
+                document.getElementById('instruction').textContent = 'Klik di mana saja untuk melanjutkan';
+                document.addEventListener('click', () => {
+                    if (!isBlown) {
+                        blowCandle();
+                    }
+                });
+            }
+        }
+
+        function detectBlow() {
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function check() {
+                if (isBlown) return;
+
+                analyser.getByteFrequencyData(dataArray);
+                
+                let sum = 0;
+                for (let i = 0; i < bufferLength; i++) {
+                    sum += dataArray[i];
+                }
+                const average = sum / bufferLength;
+
+                // Update mic level indicator
+                const micLevel = document.getElementById('micLevel');
+                micLevel.style.width = Math.min((average / 128) * 100, 100) + '%';
+
+                // Detect blow (adjust threshold as needed)
+                if (average > 50) {
+                    blowCandle();
+                } else {
+                    requestAnimationFrame(check);
+                }
+            }
+
+            check();
+        }
+
+        function blowCandle() {
+            if (isBlown) return;
+            isBlown = true;
+
+            // Blow out all flames
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach((flame, index) => {
+                setTimeout(() => {
+                    flame.classList.add('blown');
+                }, index * 100);
+            });
+
+            setTimeout(() => {
+                document.getElementById('instruction').textContent = '✨ Selamat! Semoga semua harapanmu terkabul ✨';
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('candlePage').classList.add('hidden');
+                document.getElementById('mainPage').classList.add('active');
+                
+                // Auto play music
+                const music = document.getElementById('bgMusic');
+                music.play().catch(e => console.log('Autoplay prevented'));
+            }, 2500);
+        }
+
+        // Music control
+        const musicControl = document.getElementById('musicControl');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicControl.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicControl.classList.remove('playing');
+            } else {
+                bgMusic.play();
+                musicControl.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Start microphone when page loads
+        window.addEventListener('load', () => {
+            startMicrophone();
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.photo-card, .message-section p').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
